@@ -60,3 +60,10 @@ footer{padding:26px 0 48px;text-align:center;color:var(--mute);font-size:.85rem}
 .sheet .btn.outline{color:var(--navy);border-color:var(--navy)}
 
 .cat{color:var(--tomato);font-size:.8rem;font-weight:600}
+
+/* Our apps (PDFSutra) */
+.our-apps .app-row{flex-direction:row;align-items:center;gap:16px}
+.our-apps .app-row img{border-radius:14px;flex:none}
+.our-apps h3{margin:0 0 4px}
+.our-apps .links{margin-top:8px}
+.our-apps .links a{color:#fff;font-weight:600}
