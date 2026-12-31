@@ -53,7 +53,7 @@ const P3={
 const PALC=[0x5f8fd8,0xe88a5a,0x8a78d8,0x50b0a8,0xe8c070,0xd86a8a,0x78a8e8,0xf0ece6];
 function chunk(R,e,v){const g=new Geo,r=rng(e*31+v*7+3),z=-CL/2,E=ENV[e],sideC=E.side;
  g.grid(13,2,(i,j)=>g.v([(j-.5)*4.6,0,-i*CL/12],[0,1,0],0x888888,[j,i],MT.road,0,0,0,0));
- const strip=(x0,x1,y,c,m=0)=>{g.grid(7,2,(i,j)=>g.v([j?x1:x0,y,-i*CL/6],[0,1,0],c,[j*3,i*8],m,0,0,0,0))};
+ const strip=(x0,x1,y,c,m=0)=>{if(!m){if([0x9db07c,0x74b050,0x86c25a,0x8cc06a].includes(c))m=MT.grass;else if(c===0xf4dcae)m=MT.sand;else if(c===sideC)m=MT.pave}g.grid(7,2,(i,j)=>g.v([j?x1:x0,y,-i*CL/6],[0,1,0],c,[j*3,i*8],m,0,0,0,0))};
  const both=f=>{f(1);f(-1)},curb=(c=0xffffff,c2)=>both(k=>{for(let i=0;i<12;i++)g.box([k*2.42,.06,-(i+.5)*CL/12],[.24,.16,CL/12],c2&&i%2?c2:c,0)});
  const at=(k,x,zz,s,fn,ry)=>g.at(k*x,0,-zz,s,ry??(k>0?-Math.PI/2:Math.PI/2),fn);
  const ground=(c,w=30)=>both(k=>strip(k*2.3,k*w,.03,c));

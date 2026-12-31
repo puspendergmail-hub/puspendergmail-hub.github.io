@@ -8,12 +8,12 @@ const ITEMF={shirt:['','Phata Blouse','Saada Blouse','Dhaari Blouse','Silk Blous
 const itemName=(c,s,t)=>c.fem&&ITEMF[s]?ITEMF[s][t]:ITEM[s][t];
 const GOLD=0xffc22e,GOLDD=0xd98a10,SILV=0xdfe6ee;
 const CH=[
-{id:'sapwa',name:'Sapwa Bhai',fam:0,kind:'snake',price:0,scale:1,hs:1.15,sh:1,ch:1,wa:1,hi:1,limb:1,top:0x2f9e3a,low:0xf3e08a,skin:0x8cc63a,brow:0x14501c,eye:0xf2b705,pal:[0x3f8fe8,0xe0263a,0x5b2bbf,0x7a1020],pant:[0x4a5568,0x22262e,0x17171c,0xf4ead2],voice:[1.05,1.08,150],run:[1,1,0]},
+{id:'sapwa',name:'Sapwa Bhai',fam:0,kind:'snake',price:0,scale:1,hs:1.15,sh:1,ch:1,wa:1,hi:1,limb:1,top:0x2f9e3a,low:0xf3e08a,skin:0x8cc63a,brow:0x14501c,eye:0xf2b705,pal:[0x3f8fe8,0xe0263a,0x5b2bbf,0x7a1020],pant:[0x4a5568,0x22262e,0x17171c,0xf4ead2],voice:[1.18,1.16,150],run:[1,1,0]},
 {id:'sapwife',name:'Sapwa Wife',fam:0,kind:'snake',fem:1,price:15000,scale:.95,hs:1.16,sh:.82,ch:.86,wa:.76,hi:1.06,limb:.8,top:0x86c440,low:0xfbeeb0,skin:0xb3d95c,brow:0x231512,eye:0x35c2a0,hair:0x24120e,pal:[0xf06cae,0xe31b86,0xb3127a,0xc2102f],pant:[0xf28cc0,0xe5289a,0xc01587,0xd3122f],voice:[1.55,1.05,250],run:[.7,1.08,.09]},
 {id:'sappapa',name:'Sapwa Papa',fam:0,kind:'snake',price:20000,old:1,scale:.97,hs:1.2,sh:.96,ch:1.08,wa:1.28,hi:1.08,limb:.95,top:0x5d8a3a,low:0xeadfa8,skin:0x95ae58,brow:0xe9e9e4,eye:0xd9a520,hat:0xb98a52,stache:0xf2f2ee,pal:[0xf1efe4,0x8a5a2b,0x2f4a6d,0x4b2d73],pant:[0x7b6a4f,0x3d3a36,0x2a2320,0xefe3c4],voice:[.72,.88,105],run:[.78,.92,-.05]},
 {id:'sapmummy',name:'Sapwa Mummy',fam:0,kind:'snake',fem:1,old:1,price:25000,scale:.92,hs:1.2,sh:.88,ch:1.02,wa:1.18,hi:1.2,limb:.88,top:0x9ab94a,low:0xf6e9b6,skin:0xb4c86c,brow:0x7d7d78,eye:0x8a6a2a,hair:0xb9b9b4,veil:1,pal:[0xf5a742,0xee7f1b,0xd34a12,0x8c1b5e],pant:[0xf7b85c,0xf08a24,0xdb5a18,0x9c1f68],voice:[1.25,.9,205],run:[.6,1,.05]},
 {id:'sapson',name:'Sapwa Son',fam:0,kind:'snake',kid:1,price:30000,scale:.72,hs:1.55,sh:.86,ch:.92,wa:.98,hi:.95,limb:.95,top:0x35c04a,low:0xfff0a0,skin:0x97dd49,brow:0x145a22,eye:0x3aa0ff,cap:0x1f6fe0,pal:[0x35a7ff,0x1f6fe0,0x13307d,0x0f7f8c],pant:[0x5c6b86,0x26406e,0x16203a,0xf2f2f2],voice:[1.9,1.2,320],run:[1.15,1.22,.02]},
-{id:'sheru',name:'Sheru Bhai',fam:1,kind:'lion',price:50000,scale:1.06,hs:1.2,sh:1.2,ch:1.2,wa:1.05,hi:1.04,limb:1.22,top:0xe09a3c,low:0xf8dca6,skin:0xe3a04a,brow:0x4a2208,eye:0xffb400,mane:[0x7a3a10,0x9c5216,0xc4761f],pal:[0x33333b,0x18181e,0x111116,0x6d0f1d],pant:[0x3b3b44,0x1c1c22,0x121217,0x1a1a20],voice:[.55,.95,88],run:[1.05,.94,0]},
+{id:'sheru',name:'Sheru Bhai',fam:1,kind:'lion',price:50000,scale:1.06,hs:1.2,sh:1.2,ch:1.2,wa:1.05,hi:1.04,limb:1.22,top:0xe09a3c,low:0xf8dca6,skin:0xe3a04a,brow:0x4a2208,eye:0xffb400,mane:[0x7a3a10,0x9c5216,0xc4761f],pal:[0x33333b,0x18181e,0x111116,0x6d0f1d],pant:[0x3b3b44,0x1c1c22,0x121217,0x1a1a20],voice:[.5,.88,88],run:[1.05,.94,0]},
 {id:'sherwife',name:'Sheru Wife',fam:1,kind:'lion',fem:1,price:35000,scale:.99,hs:1.12,sh:.84,ch:.9,wa:.76,hi:1.08,limb:.84,top:0xe6ab58,low:0xfbe6c2,skin:0xe8b060,brow:0x5a2c10,eye:0x4bb543,pal:[0xf05656,0xd3152a,0xa30a20,0x1d1a4d],pant:[0xef6a6a,0xd8172c,0xa80c22,0x231f5c],voice:[1.4,.98,230],run:[.75,1.05,.1]},
 {id:'sherpapa',name:'Sheru Papa',fam:1,kind:'lion',old:1,price:40000,scale:1.03,hs:1.18,sh:1.14,ch:1.22,wa:1.38,hi:1.15,limb:1.1,top:0xc48a45,low:0xeeddc0,skin:0xc98f4c,brow:0xdcd7cd,eye:0xc78a1c,mane:[0x4c4038,0x6d6259,0x9b9188],stache:0xe6e1d8,pal:[0xffffff,0x7d2230,0x23252e,0x25395e],pant:[0x5a5148,0x2b2a2e,0x191a20,0xd9c79a],voice:[.45,.82,72],run:[.75,.88,-.07]},
 {id:'sherson',name:'Sheru Son',fam:1,kind:'lion',kid:1,price:30000,scale:.74,hs:1.5,sh:.95,ch:1,wa:1.05,hi:1,limb:1.05,top:0xf0b050,low:0xffeac0,skin:0xf0b358,brow:0x6b3410,eye:0x7a4a18,mane:[0x8a4a18,0xa8621f,0xc98030],small:1,hat:0x6b3d1c,pal:[0xffb52e,0xff7a1a,0x8c2f12,0x1b1b22],pant:[0x6a5a48,0x3a2c24,0x1f1a18,0xe8d9b0],voice:[1.7,1.15,280],run:[1.2,1.18,.03]}];
@@ -42,7 +42,7 @@ class Body{ // naap (measurements) helper
 /* ---------- sharir + chehra ---------- */
 function buildBody(c){const g=new Geo,b=new Body(c),lion=c.kind==='lion',sk=lion?MT.fur:MT.scale;
  b.torso(g,.8,1.52,-.004,{c:(a,t)=>!lion&&Math.sin(a)>.55?c.low:c.skin,mat:sk});
- b.arms(g,-.2,2.05,0,{c:lion?c.skin:(a,t)=>hexMix(c.skin,c.top,t<.3?0:.25+.35*(Math.sin(t*34)>.2)),mat:sk});b.legs(g,-.15,2.05,0,{c:c.skin,mat:sk});
+ b.arms(g,-.2,2.05,0,{c:lion?c.skin:(a,t)=>hexMix(c.skin,c.top,t<.25?.15:.3+.6*(Math.sin(t*38+Math.cos(a)*1.6)>.25)),mat:sk});b.legs(g,-.15,2.05,0,{c:c.skin,mat:sk});
  for(const[S,k]of[['L',1],['R',-1]]){const h=b.p['h'+S],l=c.limb*.5+.5,hb=B['h'+S],gb=B['g'+S];
   g.rbox([h[0]+k*.003,h[1]-.05,h[2]+.004],[.05*l,.095*l,.08*l],.022,c.skin,sk,{b:hb});
   for(let f=0;f<4;f++){const z=(-.029+f*.0195)*l,L=[.052,.062,.058,.046][f]*l;g.tube([[h[0]+k*.004,h[1]-.088*l,h[2]+z],[h[0]+k*.004,h[1]-.088*l-L*.5,h[2]+z+.002],[h[0]+k*.002,h[1]-.088*l-L,h[2]+z+.003],[h[0],h[1]-.093*l-L,h[2]+z+.003]],t=>(t>.95?.002:.0115-.002*t)*l,c.skin,sk,{b:gb,seg:7});if(lion)g.ell([h[0]-k*.004,h[1]-.092*l-L,h[2]+z+.003],[.005,.008,.005],0xfaf0d8,MT.gloss,{b:gb,seg:6})}
@@ -62,7 +62,7 @@ function eye(g,c,x,y,z,r,sl){for(const[S,k]of[['L',1],['R',-1]]){const e=[k*x,HY
   const bw=c.old?.017:c.fem?.008:.013;g.tube([-1,-.4,.3,1].map(t=>[k*(x+t*r*.95),HY+y+r*.92+.012*(1-t*t),z+r*.75-(t>0?t*.02:0)]),t=>bw*(.45+Math.sin(t*3)*.6),c.brow,c.old?MT.fur:0,{b:B['br'+S],seg:6})}}
 
 function snakeHead(g,c){g.b=B.head;const Y=y=>HY+y,R=[[-.175,.1,0,0],[-.165,.1,.07,.06],[-.12,.105,.13,.11],[-.05,.105,.162,.133],[.03,.1,.166,.133],[.1,.092,.15,.112],[.17,.08,.125,.086],[.24,.066,.1,.062],[.3,.055,.074,.045],[.335,.05,.042,.027],[.345,.048,0,0]].map(r=>[0,Y(r[1]),r[0],r[2],r[3]]);
- g.loft(R,{m:28,ax:'z',us:[24,17],c:(a,t,p)=>{const s=Math.sin(a);return s<-.42?c.low:s>.75&&Math.abs(Math.cos(a))<.5&&Math.sin(t*26)>.1?hexMix(c.top,0x0a2a10,.45):hexMix(c.low,c.top,sstep(-.42,-.1,s))},mat:MT.scale});
+ g.loft(R,{m:28,ax:'z',us:[24,17],c:(a,t,p)=>{const s=Math.sin(a);return s<-.42?c.low:s>.55&&Math.sin(t*30+Math.abs(Math.cos(a))*5)>.35?hexMix(c.top,0x06240c,.5):hexMix(c.low,c.top,sstep(-.42,-.1,s))},mat:MT.scale});
  const J=[[-.03,-.008,0,0],[-.02,-.01,.09,.03],[.04,-.014,.128,.04],[.12,-.012,.112,.036],[.2,-.004,.09,.028],[.27,.004,.066,.022],[.31,.01,.036,.014],[.322,.012,0,0]].map(r=>[0,Y(r[1]),r[0],r[2],r[3]]);
  g.loft(J,{m:20,ax:'z',us:[18,12],c:c.low,mat:MT.scale,});for(let i=J.length*21;i>0;i--)g.d[g.d.length-i*16+12]=g.d[g.d.length-i*16+13]=B.jaw;
  g.ell([0,Y(.02),.13],[.1,.018,.16],0x7a0f1e,MT.gloss);g.ell([0,Y(.02),.14],[.085,.014,.14],0xc2374a,MT.gloss,{b:B.jaw});
@@ -215,6 +215,7 @@ class Actor{
   case'fight':{const br=Math.sin(t*4);z('spine',.18,0,0);z('aL',-.75,0,.5);z('fL',-1.5+br*.05,0,-.3);z('aR',-.5,0,-.55);z('fR',-1.7-br*.05,0,.3);z('gL',0,0,-1.6);z('gR',0,0,1.6);z('lL',-.45,0,.16);z('sL',.55);z('lR',.2,0,-.16);z('sR',.45);z('ftL',-.1);z('ftR',-.55);z('head',-.1,Math.sin(t*2)*.08,0);hy=0;break}}
   if(this.state!=='fall')this.sit=0;
   if(!/run|walk|jump|stumble|fall|land|showleg/.test(this.state))for(const S of['L','R']){const l=P['l'+S]||[0,0,0],q=P['s'+S]||[0,0,0],h=P.hips||[0,0,0];P['ft'+S]=[-(l[0]+q[0]+h[0])*.95,(S==='L'?1:-1)*.16,-(l[2]+h[2])]}
+  {let w=0;for(const n of SLOTS)w+=this.fit[n];w=clamp(w/26,0,1);const A=(b,i,v)=>{(P[b]=P[b]||[0,0,0])[i]+=v};if(this.state==='run'||this.state==='walk'||this.state==='idle'){A('chest',0,.1-.24*w);A('neck',0,.07-.1*w);A('head',0,.05-.1*w);A('aL',2,.12*w);A('aR',2,-.12*w);if(this.state!=='idle')A('hips',2,Math.sin(this.ph)*.05*w)}}
   if(this.lean){const l=this.lean;(P.spine=P.spine||[0,0,0])[2]-=l*.22;(P.hips=P.hips||[0,0,0])[2]-=l*.16;(P.head=P.head||[0,0,0])[2]+=l*.12}
   if(this.talk>0&&this.state==='idle'){const w=Math.sin(t*6);z('aR',-.7+w*.12,0,-.3);z('fR',-1.1-w*.2,0,.1);z('gR',0,0,.1);z('head',w*.05,.1*Math.sin(t*2.3),.05*Math.sin(t*3.1))}
   return[P,hy]}

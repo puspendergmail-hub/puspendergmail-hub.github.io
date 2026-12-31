@@ -1,6 +1,6 @@
 // Chhota WebGL2 engine: geometry builder, skinning, shadow map, materials, particles
 'use strict';
-const MT={matte:0,cloth:1,scale:2,metal:3,gloss:4,glow:5,fur:6,road:7,win:8,denim:9,water:10,sign:11,torn:12,tornd:13,glit:14,strip:15,flor:16,leath:17};
+const MT={matte:0,cloth:1,scale:2,metal:3,gloss:4,glow:5,fur:6,road:7,win:8,denim:9,water:10,sign:11,torn:12,tornd:13,glit:14,strip:15,flor:16,leath:17,pave:18,grass:19,sand:20};
 const TAU=Math.PI*2, clamp=(x,a,b)=>x<a?a:x>b?b:x, mix=(a,b,t)=>a+(b-a)*t, sstep=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 const lin=(()=>{const m=new Map();return h=>{let c=m.get(h);if(!c){c=[(h>>16)&255,(h>>8)&255,h&255].map(v=>Math.pow(v/255,2.2));m.set(h,c)}return c}})();
 const hexMix=(a,b,t)=>{const f=s=>Math.round(mix((a>>s)&255,(b>>s)&255,t))<<s;return f(16)|f(8)|f(0)};
@@ -93,6 +93,9 @@ void main(){int m=int(vM+.5);vec3 N=normalize(vN),V=normalize(uCam-vW),gn=normal
  else if(m==6){float s=ns(vec2(vU.x*70.,vU.y*7.));a*=.68+.55*s;H0=.006*s;sp=.16;rim=.5;}
  else if(m==5){em=a*(1.+uNight*1.1);a*=.3;}
  else if(m==11){vec4 t=texture(uTex,vU);if(t.a<.4)discard;a=pow(t.rgb,vec3(2.2));em=a*(.45+uNight*.5);rim=0.;}
+ else if(m==18){vec2 g=vW.xz/vec2(.62,.62);float n=ns(vW.xz*7.);vec2 f=fract(g);float ed=min(min(f.x,1.-f.x),min(f.y,1.-f.y));a*=.8+.22*h1(floor(g))+.12*(n-.5);a*=mix(.62,1.,smoothstep(.0,.06,ed));H0=.012*smoothstep(0.,.06,ed)+.004*n;sp=.12;rim=0.;}
+ else if(m==19){float n=ns(vW.xz*3.),b=ns(vW.xz*vec2(38.,26.));a*=.62+.5*b+.25*n;a=mix(a,vec3(.45,.55,.12),.25*smoothstep(.55,.8,ns(vW.xz*.6)));H0=.02*b;rim=0.;}
+ else if(m==20){float n=ns(vW.xz*vec2(2.,9.)+ns(vW.xz)*3.),b=ns(vW.xz*60.);a*=.86+.14*n+.1*b;H0=.02*n+.004*b;rim=0.;}
  else if(m==10){float w1=ns(vW.xz*.7+uTime*.5),w2=ns(vW.xz*1.7-uTime*.6);a=mix(a,vec3(.75,.95,1.),smoothstep(.62,.8,w1*w2*1.7)*.6);N=normalize(N+vec3(w1-.5,0,w2-.5)*.5);sp=.9;gl=60.;}
  else if(m==8){vec2 q=abs(vBN.x)>.5?vP.zy:vP.xy;if(abs(vBN.y)<.5){vec2 g=q/vec2(1.15,1.5),c=fract(g);float id=h1(floor(g)+floor(vC.rg*40.));float w=step(.14,c.x)*step(c.x,.86)*step(.2,c.y)*step(c.y,.84);
    vec3 rf=mix(uSkyC*.55,uSkyC*1.35,smoothstep(0.,1.,c.y*.6+id*.5));vec3 gs=mix(a*.35,rf,.62);a=mix(a,gs,w*(1.-uNight*.75));em+=w*step(.45,id)*uNight*mix(vec3(1.,.72,.35),vec3(.4,.8,1.),step(.78,id))*.95;sp=w*.6;gl=40.;}}
@@ -102,11 +105,12 @@ void main(){int m=int(vM+.5);vec3 N=normalize(vN),V=normalize(uCam-vW),gn=normal
   if(uRoad==3){float b=fract(p.y/.6);a=mix(uRoadA,uRoadB,h1(vec2(floor(p.y/.6),1.))*.7);a*=.85+.3*ns(p*vec2(3.,30.));a*=mix(.5,1.,smoothstep(0.,.06,b));}
   if(uRoad==4){a=uRoadA;sp=1.;gl=60.;float s=step(.5,fract(p.y/2.4));em+=uRoadB*smoothstep(.06,.03,abs(ax-2.15))*(.4+.9*step(.5,fract(p.y/3.+uTime*1.4)));}
   ln=smoothstep(.075,.055,ax)*step(.45,fract(p.y/3.2));if(uRoad==0){ln=max(ln,smoothstep(.06,.04,abs(ax-2.2)));a=mix(a,uRoadB,ln*.92);}else{a=mix(a,mix(vec3(1.),uRoadB,.3),ln*.85);}
-  if(uWet>0.){sp+=uWet*.8;gl=40.;a*=1.-uWet*.35;}
+  if(uRoad==0){float st=smoothstep(.62,.8,ns(p*.55+7.));a*=1.-.22*st;float ck=abs(ns(p*1.3+3.)-.5);a*=mix(.62,1.,smoothstep(.0,.018,ck+.02*step(ns(p*.4),.52)));vec2 mh=vec2(p.x-.55,mod(p.y,23.)-11.);float mr=length(mh);if(mr<.4){a=vec3(.075)*(.7+.6*step(.5,fract(mh.x*9.))*step(.5,fract(mh.y*9.)));a+=.09*smoothstep(.05,.0,abs(mr-.36));sp=.5;}a*=1.-.16*exp(-pow((ax-.75)*3.4,2.));}
+  if(uWet>0.){float pd=smoothstep(.45,.62,ns(p*.5));sp+=uWet*(.5+pd*1.3);gl=mix(40.,120.,pd);a*=1.-uWet*(.3+.25*pd);a=mix(a,uSkyC*.5,uWet*pd*.35);H0*=1.-pd;}
   rim=0.;}
  {float fd=1.-smoothstep(9.,26.,length(uCam-vW));vec3 px=dFdx(vW),py=dFdy(vW);float hx=dFdx(H0)*fd,hy=dFdy(H0)*fd;vec3 r1=cross(py,N),r2=cross(N,px);float dt=dot(px,r1);if(H0>0.&&fd>0.)N=normalize(abs(dt)*N-sign(dt)*(hx*r1+hy*r2)*.9);}
  if(uGold>0.&&m!=11){a=mix(a,vec3(1.,.66,.12),uGold);me=max(me,uGold*.8);}
- vec3 L=vL.xyz/vL.w*.5+.5;float sh=1.;if(L.x>0.&&L.x<1.&&L.y>0.&&L.y<1.&&L.z<1.){sh=0.;float b=.0016+.003*(1.-max(0.,dot(N,uSun)));for(int i=0;i<4;i++){vec2 of=vec2(i&1,i>>1)*2.-1.;sh+=texture(uSh,vec3(L.xy+of*.00065,L.z-b));}sh*=.25;vec2 e=smoothstep(vec2(.5),vec2(.42),abs(L.xy-.5));sh=mix(1.,sh,e.x*e.y);}
+ vec3 L=vL.xyz/vL.w*.5+.5;float sh=1.;if(L.x>0.&&L.x<1.&&L.y>0.&&L.y<1.&&L.z<1.){sh=0.;float b=.0016+.003*(1.-max(0.,dot(N,uSun)));float ra=h1(gl_FragCoord.xy*.37)*6.283;for(int i=0;i<6;i++){float k=ra+float(i)*2.4;vec2 of=vec2(cos(k),sin(k))*(.4+float(i)*.28);sh+=texture(uSh,vec3(L.xy+of*.00095,L.z-b));}sh/=6.;vec2 e=smoothstep(vec2(.5),vec2(.42),abs(L.xy-.5));sh=mix(1.,sh,e.x*e.y);}
  float nl=dot(N,uSun),df=clamp(nl*.85+.15,0.,1.)*sh;vec3 am=mix(uGndC,uSkyC,N.y*.5+.5);if(m!=7)am*=mix(.62,1.,smoothstep(-.1,1.15,vW.y));vec3 H=normalize(uSun+V);float s=pow(max(0.,dot(N,H)),gl)*sp*mix(.25,1.,sh);float fr=pow(1.-max(0.,dot(N,V)),3.);
  vec3 c=a*(am*.78+uSunC*df*1.12)+uSunC*s*mix(vec3(1),a*1.4,me)+uSkyC*fr*rim*(.35+a);
  if(me>0.){vec3 R=reflect(-V,N);float e=smoothstep(-.2,.6,R.y)*.75+.35*pow(max(0.,sin(R.x*5.+R.y*4.)),4.);c=mix(c,a*(e*1.5+.28)*(uSkyC*.5+.62)+uSunC*s*a,.75*me);}
